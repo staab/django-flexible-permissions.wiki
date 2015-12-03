@@ -1,10 +1,11 @@
 ## Installation
 
-Add "flexible_permissions" to INSTALLED_APPS:
+Add "flexible_permissions" and "django.contrib.contenttypes" to INSTALLED_APPS:
 
 ```
     INSTALLED_APPS = (
         ...
+        'django.contrib.contenttypes',
         'flexible_permissions',
     )
 ```
@@ -175,4 +176,3 @@ rm -r dist
 python setup.py sdist
 twine upload dist/*
 ```
-
