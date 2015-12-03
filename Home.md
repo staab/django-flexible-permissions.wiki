@@ -160,7 +160,15 @@ Performance has undergone some tuning, but I'm sure there's more to be done. The
 
 ### Development
 
-To release a new version, run:
+#### Running tests
+
+Please run tests when contributing a fix. You may optionally provide a dot-separated path to the tests you want to run, e.g., `test.test_agents` or `tests.test_agents.AgentsTestCase.test_normalize_agent`.
+
+```
+python runtests.py <test_name>
+```
+
+#### Releasing a new version
 
 ```
 rm -r dist
