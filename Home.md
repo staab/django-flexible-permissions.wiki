@@ -28,7 +28,7 @@ Reading this section will make the configuration section much easier. There are 
 
 ### Usage
 
-I'll cover configuration below. Before diving into that, it might help to know what permission checks are supposed to look like. There are three main options for querying permissions: you can query the `Permission` model directly, use the `shortcuts`, or include the `mixins` in the inheritance tree of your models. 
+Before diving into [configuration](#configuration), it might help to know what permission checks are supposed to look like. There are three main options for querying permissions: you can query the `Permission` model directly, use the `shortcuts`, or include the `mixins` in the inheritance tree of your models. 
 
 Querying `Permissions` directly is not super easy since it uses `ContentType` for handling generic relations. A `Permission` has a `role`, an `agent` (`agent_type` + `agent_id`), and a `target` (`target_type` + `target_id`). A Query might look something like this:
 
