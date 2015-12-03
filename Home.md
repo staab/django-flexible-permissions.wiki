@@ -1,4 +1,4 @@
-# Installation
+### Installation
 
 Add "flexible_permissions" to INSTALLED_APPS:
 
@@ -11,10 +11,10 @@ Add "flexible_permissions" to INSTALLED_APPS:
 
 Run `python manage.py migrate` to create the models.
 
-# Configuration
+### Configuration
 
 
-# Development
+### Development
 
 To release a new version, run:
 
