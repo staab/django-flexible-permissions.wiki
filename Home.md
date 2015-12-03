@@ -158,7 +158,7 @@ class Site(BaseModel, PermTarget):
 
 Performance has undergone some tuning, but I'm sure there's more to be done. The main thing to realize, performance wise, is that if registered relations require `LEFT JOIN`s to traverse, queries can get prohibitively slow, very fast. This is mitigated in part by detecting when multiple relations need to be traversed, querying separately, and combining into a final queryset using `id__in`. This seems to work in most cases.
 
-### Development
+## Development
 
 ### Running tests
 
