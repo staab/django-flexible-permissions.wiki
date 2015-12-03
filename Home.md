@@ -1,4 +1,4 @@
-### Installation
+## Installation
 
 Add "flexible_permissions" to INSTALLED_APPS:
 
@@ -15,7 +15,7 @@ Dependencies:
 
 - `django.contrib.contenttypes`
 
-### Definitions
+## Definitions
 
 Reading this section will make the configuration section much easier. There are a few key terms to know.
 
@@ -26,7 +26,7 @@ Reading this section will make the configuration section much easier. There are 
 - A **Permission** is a mapping between a Role, an Agent, and a Target that grants access to all Actions associated with that Role to the Agent for the Target. Agent may be omitted to indicate that all Agents have access to that permission.
 - A **Relation** is a connection between two models, with any number of intermediate models, as defined by Django's fields, like `ManyToManyField` or `ForeignKey`.
 
-### Usage
+## Usage
 
 Before diving into [configuration](#configuration), it might help to know what permission checks are supposed to look like. There are three main options for querying permissions: you can query the `Permission` model directly, use the `shortcuts`, or include the `mixins` in the inheritance tree of your models. 
 
@@ -82,7 +82,7 @@ if perm_granted:
 
 You can do the same with a `PermAgent` class to get a list of Agents with a Role for a given Target. Note that this last option is read-only; if you want to update or remove permissions, you'll want to use the `shortcuts`.
 
-### Configuration
+## Configuration
 
 Out of the box, Flexible Permissions does very little. It is a configuration-heavy package, but it's well worth it. Configuration has the following aspects:
 
@@ -95,7 +95,7 @@ I'll briefly describe each of these below. For a working example app, look at `t
 
 **Note**: Most of this configuration should happen within a Django [AppConfig](https://docs.djangoproject.com/en/1.9/ref/applications/#configuring-applications) `ready` method.
 
-#### Registering Roles and Actions
+### Registering Roles and Actions
 
 Roles and Actions are two sides of the same coin - Actions are statically mapped to Roles and configuration time, using something like the following:
 
@@ -107,7 +107,7 @@ register_role('site.admin', ['site.view', 'site.update'])
 
 What this signifies is that an Agent with the `site.admin` role is allowed to view and update the site. **This is not automatically enforced** - implementing permission checks is up to you. See [Usage](#usage) above.
 
-#### Registering Agents
+### Registering Agents
 
 This step is totally optional - an Agent can be any Model you put into the Permission table as an Agent. It's purely convention. Registering an Agent takes care of the use case where you want certain agents to be able to act as other agents - for example, a User acting with Permissions granted to a Group. How this relationship is defined is totally up to you. Here's an example:
 
@@ -119,7 +119,7 @@ register_agent(User, lambda user: [user] + list(user.group_set.all()))
 
 This will be enough to query the given user and all his groups when using the `mixins`. If you're using the `shortcuts`, though, be aware that you'll have to invoke this conversion yourself, using `flexible_permissions.agents.normalize_agent`.
 
-#### Registering Relations
+### Registering Relations
 
 Relations are helpful when simple table-level permissions just aren't enough (which in my experience is pretty much always). This is useful for when you have a Model that belongs to another Model, which belongs to a... you get the picture. All you need to do is register these relations at app setup time, and they'll be traversed as part of the permissions checks. You can register them by providing the class of the Target that is inheriting permissions, along with a dictionary of underscore separated paths to the Target referenced in the Permission table:
 
@@ -133,7 +133,7 @@ This allows you to do things like `Comment.objects.for_action('view', agent)` an
 
 You can also provide a `list` instead of a `string` to define paths, if two objects might be related in more than one way.
 
-#### Subclassing Mixins
+### Subclassing Mixins
 
 As I mentioned before the really nice features, like inferred agents and related models, aren't available unless you're using a `PermQuerySet`. To do this, you can grab either a `PermTargetQuerySet` or a `PermAgentQuerySet` from `flexible_permissions.query` and assign it as a manager to one of your models, e.g., `objects = PermTargetQuerySet.as_manager()`, and set up a `GenericRelation` on those Models. Or you could do the easy thing, and make your Models inherit from `mixins.PermTarget` or `mixins.PermAgent`, which will do all that for you:
 
@@ -154,13 +154,13 @@ class Site(BaseModel, PermTarget):
     pass
 ```
 
-### Caveats
+## Caveats
 
 Performance has undergone some tuning, but I'm sure there's more to be done. The main thing to realize, performance wise, is that if registered relations require `LEFT JOIN`s to traverse, queries can get prohibitively slow, very fast. This is mitigated in part by detecting when multiple relations need to be traversed, querying separately, and combining into a final queryset using `id__in`. This seems to work in most cases.
 
 ### Development
 
-#### Running tests
+### Running tests
 
 Please run tests when contributing a fix. You may optionally provide a dot-separated path to the tests you want to run, e.g., `test.test_agents` or `tests.test_agents.AgentsTestCase.test_normalize_agent`.
 
@@ -168,7 +168,7 @@ Please run tests when contributing a fix. You may optionally provide a dot-separ
 python runtests.py <test_name>
 ```
 
-#### Releasing a new version
+### Releasing a new version
 
 ```
 rm -r dist
